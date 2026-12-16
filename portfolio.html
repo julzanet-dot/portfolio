@@ -1,0 +1,433 @@
+<!DOCTYPE html> <!-- Définit un document HTML5 -->
+<html lang="fr"> <!-- Définit la langue française -->
+<head> <!-- Début des informations de la page -->
+    <meta charset="UTF-8"> <!-- Active les caractères spéciaux -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Adaptation mobile -->
+    <meta name="description" content="Portfolio de Julien Zanetta, futur opérateur en informatique."> <!-- Description du site -->
+    <title>Julien Zanetta | Portfolio</title> <!-- Titre de la page -->
+
+    <style> /* Début du CSS intégré */
+
+        :root { /* Couleurs principales */
+            --navy: #10243a; /* Bleu marine */
+            --blue: #176b9c; /* Bleu principal */
+            --turquoise: #16b8b0; /* Turquoise */
+            --white: #ffffff; /* Blanc */
+            --light: #f2f6fa; /* Gris clair */
+            --text: #263849; /* Texte principal */
+            --muted: #637589; /* Texte secondaire */
+        } /* Fin des couleurs */
+
+        * { /* Réglages généraux */
+            margin: 0; /* Supprime les marges */
+            padding: 0; /* Supprime les espacements */
+            box-sizing: border-box; /* Facilite les dimensions */
+            scroll-behavior: smooth; /* Défilement fluide */
+        } /* Fin des réglages */
+
+        body { /* Style de la page */
+            font-family: Arial, sans-serif; /* Police simple */
+            color: var(--text); /* Couleur du texte */
+            line-height: 1.7; /* Espacement des lignes */
+        } /* Fin du style */
+
+        a { /* Style des liens */
+            text-decoration: none; /* Retire le soulignement */
+            color: inherit; /* Garde la couleur */
+        } /* Fin des liens */
+
+        header { /* En-tête */
+            background: var(--white); /* Fond blanc */
+            padding: 20px 8%; /* Espacement */
+            display: flex; /* Alignement horizontal */
+            justify-content: space-between; /* Écarte les éléments */
+            align-items: center; /* Centre verticalement */
+            position: sticky; /* Menu fixe au défilement */
+            top: 0; /* Position en haut */
+            z-index: 100; /* Passe devant les sections */
+            box-shadow: 0 2px 10px #00000010; /* Ombre légère */
+        } /* Fin de l'en-tête */
+
+        .logo { /* Logo */
+            font-size: 25px; /* Taille du logo */
+            font-weight: bold; /* Texte en gras */
+            color: var(--navy); /* Couleur marine */
+        } /* Fin du logo */
+
+        .logo span { /* Point du logo */
+            color: var(--turquoise); /* Couleur turquoise */
+        } /* Fin du point */
+
+        nav { /* Navigation */
+            display: flex; /* Aligne les liens */
+            gap: 20px; /* Espace les liens */
+        } /* Fin de la navigation */
+
+        nav a:hover { /* Survol des liens */
+            color: var(--turquoise); /* Change la couleur */
+        } /* Fin du survol */
+
+        .menu-button { /* Bouton mobile */
+            display: none; /* Caché sur ordinateur */
+            background: none; /* Sans fond */
+            border: none; /* Sans bordure */
+            font-size: 25px; /* Taille du symbole */
+            cursor: pointer; /* Curseur interactif */
+        } /* Fin du bouton */
+
+        .hero { /* Accueil */
+            min-height: 550px; /* Hauteur minimale */
+            padding: 100px 8%; /* Espacement */
+            background: linear-gradient(120deg, var(--light), #e5f5f5); /* Dégradé */
+            display: flex; /* Colonnes */
+            justify-content: space-between; /* Espacement */
+            align-items: center; /* Centrage */
+            gap: 40px; /* Espace */
+        } /* Fin de l'accueil */
+
+        .hero-content { /* Texte d'accueil */
+            max-width: 650px; /* Largeur maximale */
+        } /* Fin du texte */
+
+        .tag { /* Petites étiquettes */
+            color: var(--blue); /* Couleur bleue */
+            font-weight: bold; /* Texte en gras */
+            letter-spacing: 2px; /* Espacement des lettres */
+            margin-bottom: 15px; /* Marge inférieure */
+        } /* Fin des étiquettes */
+
+        h1 { /* Grand titre */
+            font-size: clamp(32px, 5vw, 55px); /* Taille adaptable */
+            color: var(--navy); /* Couleur marine */
+            margin-bottom: 15px; /* Espacement */
+        } /* Fin du titre */
+
+        h1 span { /* Nom coloré */
+            color: var(--blue); /* Couleur bleue */
+        } /* Fin du nom */
+
+        .hero h2 { /* Sous-titre */
+            color: var(--turquoise); /* Couleur turquoise */
+            margin-bottom: 20px; /* Espacement */
+        } /* Fin du sous-titre */
+
+        .hero p { /* Texte d'accueil */
+            color: var(--muted); /* Couleur secondaire */
+            margin-bottom: 25px; /* Espacement */
+        } /* Fin du texte */
+
+        .button { /* Bouton */
+            display: inline-block; /* Permet le dimensionnement */
+            background: var(--blue); /* Fond bleu */
+            color: var(--white); /* Texte blanc */
+            padding: 13px 25px; /* Espacement */
+            border-radius: 8px; /* Coins arrondis */
+            font-weight: bold; /* Texte en gras */
+        } /* Fin du bouton */
+
+        .button:hover { /* Survol du bouton */
+            background: var(--turquoise); /* Change le fond */
+        } /* Fin du survol */
+
+        .hero-card { /* Carte d'accueil */
+            background: var(--white); /* Fond blanc */
+            padding: 35px; /* Espacement */
+            border-radius: 15px; /* Coins arrondis */
+            max-width: 330px; /* Largeur maximale */
+            box-shadow: 0 10px 30px #00000010; /* Ombre */
+        } /* Fin de la carte */
+
+        section { /* Toutes les sections */
+            padding: 80px 8%; /* Espacement */
+            scroll-margin-top: 85px; /* Évite le chevauchement avec le menu */
+        } /* Fin des sections */
+
+        .alternate { /* Sections alternées */
+            background: var(--light); /* Fond gris clair */
+        } /* Fin des sections alternées */
+
+        .section-heading { /* Titres des sections */
+            text-align: center; /* Centrage */
+            margin-bottom: 40px; /* Espacement */
+        } /* Fin des titres */
+
+        .section-heading h2 { /* Titres principaux */
+            color: var(--navy); /* Couleur marine */
+            font-size: 30px; /* Taille */
+        } /* Fin des titres */
+
+        .text-card { /* Carte motivation */
+            max-width: 850px; /* Largeur maximale */
+            margin: auto; /* Centrage */
+            padding: 30px; /* Espacement */
+            background: var(--light); /* Fond clair */
+            border-left: 4px solid var(--turquoise); /* Bordure turquoise */
+            border-radius: 10px; /* Coins arrondis */
+        } /* Fin de la carte */
+
+        .text-card p { /* Paragraphes */
+            margin-bottom: 15px; /* Espacement */
+        } /* Fin des paragraphes */
+
+        .project-grid { /* Grille des projets */
+            display: grid; /* Active la grille */
+            grid-template-columns: repeat(2, 1fr); /* Deux colonnes */
+            gap: 25px; /* Espacement */
+            max-width: 950px; /* Largeur maximale */
+            margin: auto; /* Centrage */
+        } /* Fin de la grille */
+
+        .project-card { /* Cartes projets */
+            background: var(--white); /* Fond blanc */
+            padding: 30px; /* Espacement */
+            border-radius: 12px; /* Coins arrondis */
+            box-shadow: 0 5px 20px #00000010; /* Ombre */
+        } /* Fin des cartes */
+
+        .project-card h3 { /* Titres projets */
+            color: var(--navy); /* Couleur marine */
+            margin: 12px 0; /* Espacement */
+        } /* Fin des titres */
+
+        .badge { /* Étiquettes projets */
+            display: inline-block; /* Affichage en ligne */
+            margin-top: 15px; /* Marge */
+            padding: 5px 12px; /* Espacement */
+            background: #e5f5f5; /* Fond turquoise clair */
+            color: var(--blue); /* Texte bleu */
+            border-radius: 20px; /* Coins arrondis */
+        } /* Fin des étiquettes */
+
+        .timeline { /* Parcours */
+            max-width: 750px; /* Largeur maximale */
+            margin: auto; /* Centrage */
+        } /* Fin du parcours */
+
+        .timeline-item { /* Étapes */
+            border-left: 2px solid var(--turquoise); /* Ligne verticale */
+            padding: 0 0 35px 25px; /* Espacement */
+        } /* Fin des étapes */
+
+        .timeline-item h3 { /* Titres des étapes */
+            color: var(--navy); /* Couleur marine */
+        } /* Fin des titres */
+
+        .date { /* Dates */
+            color: var(--blue); /* Couleur bleue */
+            font-weight: bold; /* Texte en gras */
+        } /* Fin des dates */
+
+        .skills-grid { /* Grille des compétences */
+            display: grid; /* Active la grille */
+            grid-template-columns: repeat(5, 1fr); /* Cinq colonnes */
+            gap: 15px; /* Espacement */
+            max-width: 1100px; /* Largeur maximale */
+            margin: auto; /* Centrage */
+        } /* Fin de la grille */
+
+        .skill-card { /* Cartes compétences */
+            background: var(--white); /* Fond blanc */
+            padding: 20px 10px; /* Espacement */
+            text-align: center; /* Centrage */
+            border-radius: 10px; /* Coins arrondis */
+        } /* Fin des cartes */
+
+        .skill-card h3 { /* Noms des compétences */
+            color: var(--navy); /* Couleur marine */
+            margin: 10px 0; /* Espacement */
+        } /* Fin des noms */
+
+        .language-card, .contact-card { /* Cartes supplémentaires */
+            max-width: 500px; /* Largeur maximale */
+            margin: 30px auto 0; /* Centrage */
+            padding: 25px; /* Espacement */
+            background: var(--white); /* Fond blanc */
+            border-radius: 10px; /* Coins arrondis */
+            text-align: center; /* Centrage */
+        } /* Fin des cartes */
+
+        .contact-card p { /* Coordonnées */
+            margin: 12px 0; /* Espacement */
+        } /* Fin des coordonnées */
+
+        .contact-card a { /* Liens de contact */
+            color: var(--blue); /* Couleur bleue */
+            overflow-wrap: anywhere; /* Évite les débordements */
+        } /* Fin des liens */
+
+        footer { /* Pied de page */
+            background: var(--navy); /* Fond marine */
+            color: var(--white); /* Texte blanc */
+            text-align: center; /* Centrage */
+            padding: 25px; /* Espacement */
+        } /* Fin du pied de page */
+
+        @media (max-width: 850px) { /* Adaptation tablette */
+            .hero { flex-direction: column; align-items: flex-start; } /* Colonnes verticales */
+            .skills-grid { grid-template-columns: repeat(3, 1fr); } /* Trois colonnes */
+        } /* Fin adaptation tablette */
+
+        @media (max-width: 650px) { /* Adaptation téléphone */
+            .menu-button { display: block; } /* Affiche le bouton */
+            nav { display: none; position: absolute; top: 70px; left: 0; width: 100%; background: white; padding: 20px; flex-direction: column; } /* Menu mobile */
+            nav.active { display: flex; } /* Affiche le menu ouvert */
+            .hero { padding: 65px 6%; } /* Réduit les espaces */
+            section { padding: 60px 6%; } /* Réduit les sections */
+            .project-grid { grid-template-columns: 1fr; } /* Une colonne */
+            .skills-grid { grid-template-columns: repeat(2, 1fr); } /* Deux colonnes */
+        } /* Fin adaptation téléphone */
+
+    </style> <!-- Fin du CSS intégré -->
+</head> <!-- Fin des informations -->
+
+<body> <!-- Début du contenu visible -->
+
+    <header> <!-- En-tête -->
+        <a href="#accueil" class="logo">JZ<span>.</span></a> <!-- Logo -->
+        <button class="menu-button" id="menu-button" aria-label="Ouvrir le menu" aria-expanded="false">☰</button> <!-- Bouton mobile -->
+        <nav id="navigation"> <!-- Navigation -->
+            <a href="#accueil">Accueil</a> <!-- Lien -->
+            <a href="#motivation">Motivation</a> <!-- Lien -->
+            <a href="#projets">Projets</a> <!-- Lien -->
+            <a href="#parcours">Parcours</a> <!-- Lien -->
+            <a href="#competences">Compétences</a> <!-- Lien -->
+            <a href="#contact">Contact</a> <!-- Lien -->
+        </nav> <!-- Fin navigation -->
+    </header> <!-- Fin en-tête -->
+
+    <main> <!-- Contenu principal -->
+
+        <section class="hero" id="accueil"> <!-- Accueil -->
+            <div class="hero-content"> <!-- Présentation -->
+                <p class="tag">PORTFOLIO INFORMATIQUE</p> <!-- Étiquette -->
+                <h1>Bonjour, je suis <span>Julien Zanetta</span>.</h1> <!-- Nom -->
+                <h2>Futur opérateur en informatique</h2> <!-- Métier -->
+                <p>Élève en 11 VP, je recherche une place d'apprentissage comme opérateur en informatique. Je suis curieux, motivé et intéressé par les infrastructures réseau.</p> <!-- Présentation -->
+                <a href="#contact" class="button">Me contacter</a> <!-- Bouton -->
+            </div> <!-- Fin présentation -->
+            <div class="hero-card"> <!-- Carte objectif -->
+                <h2>Mon objectif</h2> <!-- Titre -->
+                <p>Apprendre, comprendre et progresser dans le monde des réseaux informatiques.</p> <!-- Texte -->
+                <p>🟢 Disponible pour un apprentissage</p> <!-- Statut -->
+            </div> <!-- Fin carte -->
+        </section> <!-- Fin accueil -->
+
+        <section id="motivation"> <!-- Motivation -->
+            <div class="section-heading"> <!-- Titre -->
+                <p class="tag">MON PARCOURS</p> <!-- Étiquette -->
+                <h2>Pourquoi l'informatique ?</h2> <!-- Titre -->
+            </div> <!-- Fin titre -->
+            <div class="text-card"> <!-- Texte -->
+                <p>J'ai choisi cette orientation après avoir effectué un stage d'une journée chez Assura SA. Cette expérience m'a permis de découvrir les composants d'un ordinateur et m'a donné envie d'en apprendre davantage sur l'informatique.</p> <!-- Expérience -->
+                <p>Je m'intéresse particulièrement aux infrastructures réseau et au métier d'opérateur en informatique. Je souhaite développer mes connaissances et apprendre auprès de professionnels.</p> <!-- Motivation -->
+                <p>Je débute dans ce domaine, mais je suis motivé et prêt à apprendre.</p> <!-- Motivation -->
+            </div> <!-- Fin texte -->
+        </section> <!-- Fin motivation -->
+
+        <section class="alternate" id="projets"> <!-- Projets -->
+            <div class="section-heading"> <!-- Titre -->
+                <p class="tag">MES EXPÉRIENCES</p> <!-- Étiquette -->
+                <h2>Mes premiers essais</h2> <!-- Titre -->
+            </div> <!-- Fin titre -->
+            <div class="project-grid"> <!-- Grille -->
+                <article class="project-card"> <!-- Projet réseau -->
+                    <div>🌐</div> <!-- Icône -->
+                    <h3>Connexion réseau</h3> <!-- Titre -->
+                    <p>J'ai réalisé un exercice consistant à connecter deux ordinateurs avec deux routeurs. Cela m'a permis de découvrir les bases de la mise en réseau.</p> <!-- Description -->
+                    <span class="badge">Réseaux informatiques</span> <!-- Catégorie -->
+                </article> <!-- Fin projet -->
+                <article class="project-card"> <!-- Projet matériel -->
+                    <div>🖥️</div> <!-- Icône -->
+                    <h3>Découverte des composants</h3> <!-- Titre -->
+                    <p>J'ai appris à reconnaître plusieurs composants : la RAM, la carte graphique, le processeur et la carte mère.</p> <!-- Description -->
+                    <span class="badge">Matériel informatique</span> <!-- Catégorie -->
+                </article> <!-- Fin projet -->
+            </div> <!-- Fin grille -->
+        </section> <!-- Fin projets -->
+
+        <section id="parcours"> <!-- Parcours -->
+            <div class="section-heading"> <!-- Titre -->
+                <p class="tag">MON HISTOIRE</p> <!-- Étiquette -->
+                <h2>Stages et parcours</h2> <!-- Titre -->
+            </div> <!-- Fin titre -->
+            <div class="timeline"> <!-- Chronologie -->
+                <article class="timeline-item"> <!-- Scolarité -->
+                    <p class="date">Actuellement</p> <!-- Date -->
+                    <h3>École - 11 VP</h3> <!-- Titre -->
+                    <p>Je poursuis ma scolarité et prépare mon entrée dans le monde professionnel.</p> <!-- Description -->
+                </article> <!-- Fin scolarité -->
+                <article class="timeline-item"> <!-- Stage -->
+                    <p class="date">Stage d'une journée</p> <!-- Durée -->
+                    <h3>Assura SA</h3> <!-- Entreprise -->
+                    <p>Découverte du matériel informatique et reconnaissance des composants d'un PC.</p> <!-- Description -->
+                </article> <!-- Fin stage -->
+            </div> <!-- Fin chronologie -->
+        </section> <!-- Fin parcours -->
+
+        <section class="alternate" id="competences"> <!-- Compétences -->
+            <div class="section-heading"> <!-- Titre -->
+                <p class="tag">CE QUE JE CONNAIS</p> <!-- Étiquette -->
+                <h2>Mes compétences</h2> <!-- Titre -->
+            </div> <!-- Fin titre -->
+            <div class="skills-grid"> <!-- Grille -->
+                <div class="skill-card"><div>🧠</div><h3>RAM</h3><p>Bases</p></div> <!-- RAM -->
+                <div class="skill-card"><div>🎮</div><h3>Carte graphique</h3><p>Bases</p></div> <!-- Carte graphique -->
+                <div class="skill-card"><div>⚙️</div><h3>Processeur</h3><p>Bases</p></div> <!-- Processeur -->
+                <div class="skill-card"><div>🔌</div><h3>Carte mère</h3><p>Bases</p></div> <!-- Carte mère -->
+                <div class="skill-card"><div>🌐</div><h3>Réseaux</h3><p>Première pratique</p></div> <!-- Réseaux -->
+            </div> <!-- Fin grille -->
+            <div class="language-card"> <!-- Langues -->
+                <h3>Mes langues</h3> <!-- Titre -->
+                <p>🇫🇷 Français : langue maîtrisée</p> <!-- Français -->
+                <p>🇬🇧 Anglais : conversation basique</p> <!-- Anglais -->
+            </div> <!-- Fin langues -->
+        </section> <!-- Fin compétences -->
+
+        <section id="contact"> <!-- Contact -->
+            <div class="section-heading"> <!-- Titre -->
+                <p class="tag">ÉCHANGEONS</p> <!-- Étiquette -->
+                <h2>Me contacter</h2> <!-- Titre -->
+                <p>Je serais heureux de pouvoir vous rencontrer et vous présenter ma motivation.</p> <!-- Invitation -->
+            </div> <!-- Fin titre -->
+            <div class="contact-card"> <!-- Coordonnées -->
+                <p>📧 <a href="mailto:julzanet@gmail.com">julzanet@gmail.com</a></p> <!-- Email -->
+                <p>💻 <a href="https://github.com/julzanet-dot" target="_blank" rel="noopener noreferrer">Mon profil GitHub</a></p> <!-- GitHub -->
+            </div> <!-- Fin coordonnées -->
+        </section> <!-- Fin contact -->
+
+    </main> <!-- Fin contenu -->
+
+    <footer> <!-- Pied de page -->
+        <p>© <span id="year"></span> Julien Zanetta - Portfolio informatique</p> <!-- Copyright -->
+        <p>Créé avec HTML, CSS et JavaScript.</p> <!-- Technologies -->
+    </footer> <!-- Fin pied de page -->
+
+    <script> // Début du JavaScript
+
+        const menuButton = document.getElementById("menu-button"); // Récupère le bouton
+        const navigation = document.getElementById("navigation"); // Récupère le menu
+
+        menuButton.addEventListener("click", () => { // Écoute le clic
+            navigation.classList.toggle("active"); // Ouvre ou ferme le menu
+            const isOpen = navigation.classList.contains("active"); // Vérifie son état
+            menuButton.setAttribute("aria-expanded", isOpen); // Actualise l'accessibilité
+            menuButton.textContent = isOpen ? "✕" : "☰"; // Change le symbole
+        }); // Termine le clic
+
+        navigation.querySelectorAll("a").forEach((link) => { // Parcourt les liens
+            link.addEventListener("click", () => { // Écoute chaque clic
+                navigation.classList.remove("active"); // Ferme le menu
+                menuButton.setAttribute("aria-expanded", "false"); // Actualise l'état
+                menuButton.textContent = "☰"; // Réinitialise le symbole
+            }); // Termine le clic
+        }); // Termine la boucle
+
+        document.getElementById("year").textContent = new Date().getFullYear(); // Affiche l'année
+
+    </script> <!-- Fin du JavaScript -->
+
+</body> <!-- Fin du contenu -->
+</html> <!-- Fin du document -->
+
+​
+
